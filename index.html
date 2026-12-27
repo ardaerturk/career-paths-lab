@@ -167,7 +167,9 @@ footer{font-size:.85rem;color:var(--grey);border-top:1px solid var(--line);paddi
 </section>
 <noscript>Turn on JavaScript to use this practice navigator.</noscript>
 </main>
-<footer><div class="wrap">AI Firm · Functional demonstration. Matching runs in this tab using local rules, without an AI service. No requests or appointments are sent. Reload to clear the session.</div></footer>
+<footer><div class="wrap">AI Firm · Functional demonstration. Matching runs in this tab using local rules, without an AI service. No requests or appointments are sent. Reload to clear the session.
+<details><summary>Where the occupation codes come from</summary>
+<p>The four occupation codes refer to the <a href="https://www.onetcenter.org/database.html" rel="noreferrer">O*NET® 31.1 Database</a> from the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. O*NET® is a trademark of USDOL/ETA. AI Firm supplied simplified role names and fictional examples, including all skills, wages and openings. USDOL/ETA has not reviewed or endorsed these changes.</p></details></div></footer>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -233,7 +235,7 @@ function card(r){
   const b=r.gap.map(k=>skills[k]).join(', ')||'Review the role with a coach';
   const pay=wage()?money(r.pay-wage())+' above your goal':'no pay goal set';
   return '<div class="detail"><p class="eyebrow">Sample opening · '+r.when+'</p><h3>'+r.name+' · '+money(r.pay)+'</h3><p>'+r.job+' · '+r.openings+' example openings</p><p>'+r.entry+'</p>'+
-    '<p class="why">O*NET-SOC '+r.id+' · '+(r.pay===wage()?'meets your pay goal':pay)+'</p></div>'+
+    '<p class="why">O*NET®-SOC code '+r.id+' · '+(r.pay===wage()?'meets your pay goal':pay)+'</p></div>'+
     '<details class="report"><summary>Why this role? '+r.overlap.length+' of '+r.uses.length+' skills overlap</summary><p><b>Shared:</b> '+a+'.</p><p><b>Check next:</b> '+b+'.</p>'+
     '<p>We filter by pay and shift, then sort by shared skills, openings and pay. These are ideas to explore, not a decision about qualifications.</p></details>';
 }
