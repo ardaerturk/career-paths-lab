@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>Pathway Lab · A practice career navigator</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f2;--ink:#132f32;--grey:#476064;--teal:#006357;--mint:#d8eee2;--sun:#ffd975;--line:#c9d3cd;--white:#fff;--deep:#103e3d}
+*{box-sizing:border-box}
+html{font:100%/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body,p,h1,h2,h3,ul,ol,fieldset{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--teal)}
+a{color:var(--teal)}
+button,select,input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:45px;border:0;background:none;font-weight:650;padding:.6rem .95rem;transition:background-color .16s,color .16s;border-radius:7px}
+:focus-visible{outline:3px solid #ae4200;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-200px;background:white;padding:12px}
+.skip:focus{top:4px;left:4px;z-index:1}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1144px,92vw);margin:auto}
+.top,nav,.row,.brand,.actions{display:flex;align-items:center;gap:1rem}
+.top,.row{justify-content:space-between;flex-wrap:wrap}
+.top{min-height:74px}
+.brand{font-size:1.45rem;font-weight:800;gap:.52rem;letter-spacing:-.045em}
+nav{gap:.25rem;flex-wrap:wrap}
+nav button{font-size:.95rem}
+nav button[aria-pressed=true],button:hover,.check:has(input:checked){background:var(--mint);color:var(--deep)}
+button.link{color:var(--teal);text-decoration:underline;text-underline-offset:.21em;text-align:left;padding:0 .22rem;line-height:1.25;font-size:.95rem}
+button.fill{background:var(--teal);color:white;padding:.75rem 1.3rem}
+button.fill:hover{background:var(--deep)}
+.context{font-size:.88rem;color:var(--grey);padding:.65rem 0;gap:.4rem}
+.context button{font-size:.88rem;min-height:36px}
+.grid{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,53fr);align-items:start;gap:5%;padding:1.2rem 0 2.4rem}
+h1,h2.big{font:normal clamp(2.1rem,3.3vw,3.15rem)/1.02 Georgia,serif;letter-spacing:-.038em;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.16;letter-spacing:-.023em}
+h3{font-size:1.14rem;letter-spacing:-.015em;line-height:1.24}
+.eyebrow{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--teal);margin:0 0 .65rem}
+.sub,.subtle,small,.muted{color:var(--grey)}
+.sub{margin:.7rem 0 1rem}
+.subtle,small{font-size:.89rem}
+.starters{display:flex;flex-wrap:wrap;gap:.5rem}
+.starters button,.secondary{background:white;border:1px solid #77918e;font-size:.91rem;padding:.46rem .84rem}
+.starters button:hover,.secondary:hover{background:var(--mint)}
+textarea,select{background:white;border:1px solid #718581;border-radius:7px;padding:.75rem;max-width:100%}
+textarea{display:block;min-height:6.4rem;width:100%;font-size:1.07rem;line-height:1.42;resize:vertical;margin:.8rem 0}
+select{min-height:45px;width:100%;margin:.4rem 0}
+.actions{flex-wrap:wrap;gap:.85rem}
+.adjust{padding-top:1.2rem;margin-top:1.45rem;border-top:1px solid var(--line)}
+.adjust summary,summary{cursor:pointer;font-weight:700;min-height:38px;color:var(--teal)}
+.adjust[open] summary{margin-bottom:.3rem}
+fieldset{padding:0;border:0;min-width:0;margin-top:.8rem}
+legend,label strong{font-weight:700;font-size:.92rem;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.4rem}
+.check{display:flex;align-items:center;gap:.36rem;padding:.4rem .55rem;border:1px solid #819994;border-radius:6px;cursor:pointer;min-height:42px;font-size:.9rem;background:white}
+.check:has(input:checked){border-color:var(--teal)}
+.check input{width:1rem;height:1rem;margin:0}
+.minimum{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.6rem}
+.minimum input{width:48%;min-height:32px}
+.sheet{border-radius:16px;background:white;box-shadow:0 0 0 1px #1f464521,0 10px 30px #0c343208}
+.maphead{position:relative;overflow:hidden;padding:1.5rem 1.8rem;background:var(--deep);color:white;border-radius:16px 16px 0 0;isolation:isolate}
+.maphead .eyebrow{color:#c1edce;margin-bottom:.44rem}
+.maphead h2{font:normal 2rem/1.1 Georgia,serif;max-width:68%;letter-spacing:-.02em}
+#plan-title{scroll-margin-top:4rem}
+.maphead svg{position:absolute;width:40%;height:100%;right:0;top:0;z-index:-1}
+.pad{padding:1.45rem 1.8rem}
+.route{list-style:none;counter-reset:steps;padding:0}
+.route li{position:relative;padding:0 0 1.35rem 2.9rem;counter-increment:steps}
+.route li:not(:last-child)::before{content:"";position:absolute;left:15px;top:17px;width:2px;height:100%;background:var(--line)}
+.route li::after{content:counter(steps);display:grid;place-items:center;background:#e4efe9;color:var(--teal);width:32px;height:32px;border-radius:50%;font-size:.94rem;font-weight:700;position:absolute;top:-2px;left:0}
+@supports (content:counter(steps) / ""){.route li::after{content:counter(steps) / ""}}
+.route li:first-child::after{color:var(--ink);background:var(--sun)}
+.route p,.detail p{margin-top:.34rem}
+.route .action{font-weight:600}
+.why{color:var(--grey);font-size:.94rem}
+.detail{padding:1.1rem 1.25rem;border-radius:9px;background:#eff5f0}
+.detail h3{font-size:1.22rem}
+.detail .eyebrow{margin-bottom:.32rem}
+.report{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:.8rem;font-size:.93rem}
+.report p{padding-bottom:.7rem}
+.report li{padding:.5rem 0}
+.state{font-size:.91rem;color:var(--grey);margin-top:.6rem}
+.entry{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0}
+.entry h3{margin-bottom:.25rem}
+.entry p{max-width:40ch}
+.entry button{font-size:.9rem}
+#notice{min-height:1.6rem;margin:.4rem 0 0;color:var(--teal);font-weight:650}
+#reviewer{padding:.9rem 1rem;margin-top:1rem;background:#fff0c9;border-radius:8px;color:#3f3012}
+footer{font-size:.85rem;color:var(--grey);border-top:1px solid var(--line);padding:1.25rem 0 2.5rem}
+.sr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(min-width:831px){.entry .row{flex-wrap:nowrap}.entry button{flex-shrink:0}}
+@media(max-width:830px){.grid{grid-template-columns:minmax(0,1fr);gap:1.8rem;padding-top:.6rem}.wrap{max-width:680px}.top{justify-content:center;gap:.45rem;padding:.8rem 0 .45rem}.context{padding:.45rem 0}.maphead,.pad{padding:1.25rem}.grid h1{font-size:2.3rem}.route li{padding-left:2.55rem}}
+@media(max-width:540px){.wrap{width:92vw}nav{justify-content:center;gap:.12rem}nav button,.starters button{padding:.4rem .55rem;font-size:.84rem}.brand{font-size:1.26rem}.context{font-size:.81rem;gap:0}.context>span{width:76%}.maphead,.pad{padding:1.1rem}.detail{padding:.9rem}.maphead h2{font-size:1.72rem}.maphead svg{width:34%}.route li{padding-left:2.35rem}.route li::after{width:26px;height:26px}.route li:not(:last-child)::before{left:12px}.actions{gap:.5rem}.entry{padding:.95rem 0}.grid h1{font-size:2.1rem}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:appear .28s ease-out}.changed{animation:appear .18s ease-out}@keyframes appear{from{transform:translateY(6px);opacity:.5}to{transform:none;opacity:1}}}
+@media print{body,html{background:white}.top nav,.context button,#intake,.sheet button,#status,#notice,.report,.skip,footer{display:none!important}.maphead{background:white;color:var(--ink);padding:1rem 0}.maphead .eyebrow{color:var(--ink)}.maphead svg{display:none}.sheet{box-shadow:none}.grid{display:block;padding:0}.pad{padding:.5rem 0}.route li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to workspace</a>
+<header><div class="wrap top">
+<div class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#103e3d"/><path d="M8 26H14Q18 26 18 22V13Q18 9 22 9H28" stroke="#81e4b6" stroke-width="3"/><circle cx="9" cy="26" r="3.5" fill="#fff"/><circle cx="27" cy="9" r="4" fill="#ffd975"/></svg>Pathway Lab</div>
+<nav aria-label="Demo views">
+<button data-view="work" aria-pressed="true">Find work</button>
+<button data-view="desk" aria-pressed="false">Provider desk</button>
+<button data-view="hire" aria-pressed="false">Hiring guide</button>
+</nav></div></header>
+<main class="wrap">
+<div class="context row"><span><strong>Practice only.</strong> All programs, jobs and pay are fictional. Use made-up details.</span><button class="link" id="reset">Reset all</button></div>
+<div id="alert" role="status" class="sr"></div>
+<section id="work" tabindex="-1" class="grid">
+<div id="intake">
+<p class="eyebrow">Job seeker</p>
+<h1 tabindex="-1">What kind of work fits your day?</h1>
+<p class="sub">Choose an example or describe a goal. Leave out names, contact information and personal history.</p>
+<div class="starters" aria-label="Try an example"><button data-case="0">Stockroom</button><button data-case="1">Customer care</button><button data-case="2">First job</button></div>
+<form id="search">
+<label class="sr" for="words">Work goal, skills or support you need</label>
+<textarea autocomplete="off" maxlength="260" spellcheck="false" id="words" rows="3" placeholder="For example: I plan deliveries and I need help getting to work."></textarea>
+<div class="actions"><button class="fill" type="submit">Build my plan <span aria-hidden="true">→</span></button><button class="link" id="human" type="button">Talk to a person</button></div>
+</form>
+<div id="reviewer" role="status" hidden></div>
+<details id="controls" class="adjust" open>
+<summary>Adjust my plan</summary>
+<p class="subtle">Check what we understood. Each change updates your plan.</p>
+<fieldset class="minimum"><label for="wage"><strong>Hourly goal: <output id="floor" for="wage"></output></strong></label><input id="wage" type="range" min="0" max="45" value="21"></fieldset>
+<div id="options"></div>
+<button class="link" id="jump" type="button">Read updated plan ↓</button>
+</details>
+</div>
+<section class="sheet" aria-labelledby="plan-title" id="practice-plan">
+<div class="maphead"><p class="eyebrow">Your practice plan</p><h2 id="plan-title" tabindex="-1">Where to start</h2>
+<svg aria-hidden="true" viewBox="0 0 240 122" preserveAspectRatio="xMaxYMid slice" fill="none">
+<g opacity=".48" stroke="#68a399" stroke-width="1.3"><path d="M62 -20V30L190 158M12 64L76 128M0 11L128 139M108 61L34 135M-5 38L104 147M235 13L109 139M154 -11L49 94M54 52H240M70 86H230M100 113H240M172 -9V136M213 -9V125M102 -9V135M133 -9V94M62 15H240M214 25L251 62"/></g>
+<path d="M16 131L80 67Q92 55 107 55H145Q161 55 172 44L225 -9" stroke="#ffd975" stroke-width="6"/>
+<path d="M85 -15V61Q85 72 96 82L161 147" stroke="#8bd8bf" stroke-width="6"/>
+<g stroke="#103e3d" stroke-width="3" fill="#fff"><circle cx="85" cy="63" r="9"/><circle cx="147" cy="55" r="6"/><circle cx="201" cy="15" r="6"/><circle cx="85" cy="15" r="6"/><circle cx="113" cy="98" r="6"/></g></svg>
+</div>
+<div class="pad">
+<div id="results"></div>
+<div class="actions"><button class="secondary" id="print">Print plan</button><button class="link" id="revise">Edit choices</button></div>
+<p id="status" class="state"></p>
+</div>
+</section>
+</section>
+<section class="grid" id="desk" hidden>
+<div><p class="eyebrow">Provider desk</p><h1 tabindex="-1">Keep a referral current.</h1>
+<p class="sub">Pause a program when it stops taking requests. Check the impact on the job seeker’s plan, then reopen it. Changes only affect this tab.</p>
+<div id="impact" class="detail"></div>
+<p id="notice" role="status"></p>
+<button class="fill" data-go="work">See updated plan →</button></div>
+<div class="sheet pad"><h2>Practice directory</h2><p class="state">Intake status · fictitious provider records</p><div id="services"></div></div>
+</section>
+<section class="grid" id="hire" hidden>
+<div><p class="eyebrow">Hiring guide</p><h1 tabindex="-1">Build a training route.</h1>
+<p class="sub">Find a program that could help a business train for an open role. No applicant information is used.</p>
+<label for="position"><strong>Which role do you need?</strong></label><select id="position"></select>
+<label for="need"><strong>How can a partner help?</strong></label>
+<select id="need"><option value="training">Train new staff</option><option value="outreach">Plan a hiring event</option></select>
+<button class="link" data-go="desk">Check the provider desk →</button></div>
+<div id="business" class="sheet pad" role="status"></div>
+</section>
+<noscript>Turn on JavaScript to use this practice navigator.</noscript>
+</main>
+<footer><div class="wrap">AI Firm · Functional demonstration. Matching runs in this tab using local rules, without an AI service. No requests or appointments are sent. Reload to clear the session.</div></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const examples = [
+  'I stock shelves and scan boxes. I need day shifts at $21 an hour or more. I take the bus.',
+  'I answer phones and help customers. I need childcare and at least $19 an hour.',
+  'This would be my first job. I want to try working with customers.'
+];
+const optionSets = [
+  ['What I can do', [['stock','Stock shelves'],['scan','Scan items'],['service','Help customers'],['calls','Use phones'],['plan','Plan routes'],['records','Keep records']]],
+  ['What I need', [['day','Day shifts only'],['bus','A bus route'],['care','Childcare'],['housing','Housing advice'],['bills','Help with bills'],['first','A first job guide']]]
+];
+const skills = {stock:'stock handling',scan:'scanning',service:'customer service',calls:'phone support',plan:'route planning',records:'record keeping'};
+const roles = [
+  {id:'43-5071.00',name:'Inventory clerk',pay:22,when:'Days',uses:['stock','scan','records'],course:'intake',openings:4,job:'Juniper Supply',entry:'Paid orientation. Ask whether scanner practice counts toward training.'},
+  {id:'43-4051.00',name:'Customer service representative',pay:20,when:'Days',uses:['service','calls','records'],course:'careers',openings:6,job:'Cedar Desk',entry:'Ask for a supervised first shift and practice logging one request.'},
+  {id:'43-5032.00',name:'Delivery dispatcher',pay:25,when:'Nights',uses:['calls','plan','service'],course:'dispatch',openings:2,job:'Harbor Routes',entry:'Request a dispatch simulation and check late shift transportation.'},
+  {id:'43-5061.00',name:'Production planning clerk',pay:24,when:'Days',uses:['plan','records','stock'],course:'intake',openings:3,job:'North Mill',entry:'Ask which scheduling tools the team will help you learn.'}
+];
+const services = {
+  bus:{name:'Day Pass Desk',type:'Transportation',guide:'Maple Transit',next:'Ask for a practice bus pass and check the first and last bus against your shift.'},
+  care:{name:'Care Options Line',type:'Childcare',guide:'Oak Family Center',next:'Check opening hours, space and fees before choosing a training date.'},
+  housing:{name:'Housing Advice Desk',type:'Housing',guide:'Stonebridge Center',next:'Ask for a private conversation about available housing support.'},
+  bills:{name:'Utility Help Clinic',type:'Utility costs',guide:'Elm Circle',next:'Ask which bills the clinic covers and what to bring to an appointment.'},
+  first:{name:'First Job Studio',type:'New to work',guide:'Ivy Youth Center',next:'Ask a coach for a short practice interview before choosing a role.'},
+  intake:{name:'Supply Skills Lab',type:'Inventory and planning',guide:'Hillside College',next:'Ask for the next stock and schedule workshop, its cost and entry requirements.'},
+  careers:{name:'Customer Desk Lab',type:'Service training',guide:'Foxglove Institute',next:'Check the next date for a call and records workshop.'},
+  dispatch:{name:'Route Practice Lab',type:'Dispatch training',guide:'Cascade College',next:'Ask about the next route planning class and its prerequisites.'},
+  outreach:{name:'Local Hiring Hub',type:'Employer outreach',guide:'South Point Center',next:'Share the pay range and hours and request a hiring event with an accessible venue.'}
+};
+const blocks = ['housing','bills','care','bus','first'];
+const pause = new Set();
+const kw = {
+  stock:/stock|shel(v|f)|warehouse|inventory|boxes|receiving/,
+  scan:/scan|barcode/,service:/customer|service|retail|shopper|client/,
+  calls:/phone|call(s| center)?|reception/,plan:/delivery|deliveries|plan routes|dispatch|schedul|rout(e|ing)/,
+  records:/data entry|records?|spreadsheet|logbook|excel/,
+  day:/day(time|s| shift| job| work)|mornings?|no nights|before school/,
+  bus:/\bbus(es)?\b|transit|transport|no car|ride to work|getting to work/,
+  care:/child ?care|day ?care|babysit|school pick/,
+  housing:/housing|rent|place to live/,bills:/bills?|utility|electricity/,
+  first:/first job|new to work|no experience|just graduated/
+};
+const urgent=/suicid|unsafe|hurt (myself|someone)|emergency|in danger|abuse|acutely ill|crisis|kill (myself|someone)|violence/;
+const choose=id=>byId(id).checked;
+const wage=()=>Number(byId('wage').value);
+const money=value=>'$'+value+'/hr';
+const active=id=>!pause.has(id);
+let mode='normal';
+const head = (name,explain,action) => '<li><h3>'+name+'</h3><p class="why">'+explain+'</p><p class="action">'+action+'</p></li>';
+function serviceStep(id,why) {
+  const item=services[id];
+  if (!active(id)) return head(item.type+': ask a navigator', 'The usual program has paused intake.', 'Request another option from a person before relying on this plan.');
+  return head(item.name,why+' · '+item.guide,item.next);
+}
+function choices(){
+  const picks=roles.map(r=>({...r, overlap:r.uses.filter(choose), gap:r.uses.filter(k=>!choose(k))}));
+  return picks.filter(r=>r.pay>=wage()&&(!choose('day')||r.when==='Days'))
+    .sort((a,b)=>b.overlap.length-a.overlap.length||b.openings-a.openings||b.pay-a.pay);
+}
+function card(r){
+  const a=r.overlap.map(k=>skills[k]).join(', ')||'None selected';
+  const b=r.gap.map(k=>skills[k]).join(', ')||'Review the role with a coach';
+  const pay=wage()?money(r.pay-wage())+' above your goal':'no pay goal set';
+  return '<div class="detail"><p class="eyebrow">Sample opening · '+r.when+'</p><h3>'+r.name+' · '+money(r.pay)+'</h3><p>'+r.job+' · '+r.openings+' example openings</p><p>'+r.entry+'</p>'+
+    '<p class="why">O*NET-SOC '+r.id+' · '+(r.pay===wage()?'meets your pay goal':pay)+'</p></div>'+
+    '<details class="report"><summary>Why this role? '+r.overlap.length+' of '+r.uses.length+' skills overlap</summary><p><b>Shared:</b> '+a+'.</p><p><b>Check next:</b> '+b+'.</p>'+
+    '<p>We filter by pay and shift, then sort by shared skills, openings and pay. These are ideas to explore, not a decision about qualifications.</p></details>';
+}
+function drawPlan(){
+  const shortlist=choices(), role=shortlist[0];
+  byId('floor').value=wage()?money(wage()):'Any';
+  const help=blocks.filter(choose);
+  let title='Where to start',html='',tail='';
+  if (mode!=='normal'){
+    title=mode==='urgent'?'Get help from a person':mode==='human'?'Ask for guidance':'Choose a starting point';
+    html='<div class="detail"><h3>'+ (mode==='urgent'?'Stop here for urgent help':mode==='human'?'Practice asking for help':'We could not interpret that request') +'</h3><p>'+
+        (mode==='urgent'?'This demo cannot contact anyone. If there is immediate danger, contact local emergency services now.':
+        mode==='human'?'At a career center, ask: “Can someone help me find a safe way to get to training, and check whether the role fits my schedule?” No message is sent.':
+        'Pick an example or change a skill, support or hourly goal. For help with a personal question, talk with a career center.')+'</p></div>';
+  } else {
+    if(help.some(id=>!active(id))||(role&&!active(role.course)))title='Check available help first';
+    else if(help.length)title='Start with support';
+    else if(!role)title='Check your filters';
+    const steps=help.map(id=>serviceStep(id,services[id].type+' first')).join('');
+    let next='';
+    if(help.some(id=>!active(id))){
+      next=head('Keep your goal', 'Your training route is on hold until the missing support is available.', 'Ask a navigator to check alternatives before setting a training date.');
+    } else if(role){
+      const gap=role.gap.map(k=>skills[k]).join(', ');
+      next=serviceStep(role.course,gap?'Practice '+gap:'Check the course level with a trainer');
+      if(active(role.course))next+=head('Explore '+role.name.toLowerCase()+' work',role.when+' · '+money(role.pay)+' · '+role.overlap.length+' of 3 listed skills overlap','Review the opening below with a coach. Confirm shifts before applying.');
+      else next+=head('Keep the role for discussion', 'This sample opening is for comparison only.', 'Check with a coach about alternate training before you apply.');
+      tail=card(role);
+      if(shortlist.length>1)tail+='<details class="report"><summary>Compare '+(shortlist.length-1)+' other '+(shortlist.length===2?'role':'roles')+'</summary><ul>'+
+        shortlist.slice(1).map(r=>'<li><strong>'+r.name+'</strong> · '+money(r.pay)+' · '+r.when+' · '+r.overlap.length+' shared skills. '+(active(r.course)?'Explore '+services[r.course].name+'.':'Ask a coach about alternate training.')+'</li>').join('')+'</ul></details>';
+    } else {
+      next=head('No sample role meets those filters','The practice set has four roles. None meet your hourly goal and shift together.','Try a different hourly goal or ask a person about other options. Keep your actual needs in mind.');
+    }
+    html='<ol class="route">'+steps+next+'</ol>'+tail;
+  }
+  byId('plan-title').textContent=title;
+  byId('results').innerHTML=html;
+  byId('status').textContent=mode==='normal'?'Directory: '+(Object.keys(services).length-pause.size)+' accepting requests. Check availability with a person.':'No personal information is required.';
+  byId('alert').textContent=byId('work').hidden?'':title+'. '+(mode==='normal'&&role&&tail?role.name+' at '+money(role.pay):'');
+  byId('controls').hidden=mode==='urgent';
+  byId('revise').hidden=mode==='urgent';
+}
+function jumpTo(id){
+  const t=byId(id);t.focus({preventScroll:true});t.scrollIntoView({block:id==='plan-title'?'start':'center'});
+}
+function readGoal(move=true){
+  const q=byId('words').value.toLowerCase().replace(/[’]/g,"'");
+  const amount=q.match(/(?:\$\s*|\busd\s*)(\d+(?:\.\d+)?)/)||q.match(/(\d+(?:\.\d+)?)\s*(?:per hour|an hour|\/hr|dollars)/);
+  const v=amount?Math.ceil(Number(amount[1])):0;
+  for(const [id,rule] of Object.entries(kw))byId(id).checked=rule.test(q);
+  byId('wage').value=Math.min(45,v);
+  mode=urgent.test(q)?'urgent':(v>45||(!amount&&!Object.keys(kw).some(choose)))?'unclear':'normal';
+  const tip=byId('reviewer');tip.hidden=mode==='normal';
+  if(mode!=='normal'){
+    tip.textContent=mode==='urgent'?'This tool cannot handle emergencies. If you are in immediate danger, contact local emergency services now.':v>45?'This sample supports hourly goals up to $45. Adjust the slider or talk with a person.':'Try a sample or adjust the choices below.';
+    byId('words').value='';
+  }
+  drawPlan();if(move)jumpTo('plan-title');
+}
+function updateDirectory(){
+  byId('services').innerHTML=Object.entries(services).map(([id,v])=>
+    '<div class="entry"><div class="row"><div><h3>'+v.name+'</h3><p class="subtle">'+v.type+' · '+(active(id)?'Open':'Paused')+'</p></div>'+
+    '<button class="secondary" data-service="'+id+'" aria-label="'+(active(id)?'Pause ':'Reopen ')+v.name+'">'+(active(id)?'Pause intake':'Reopen')+'</button></div></div>').join('');
+  const r=choices()[0], selected=blocks.filter(choose);
+  if(r&&selected.every(active))selected.push(r.course);
+  const counts=selected.filter(t=>pause.has(t)).length;
+  byId('impact').innerHTML=mode!=='normal'?'<h3>Waiting for a practice plan</h3><p>Choose an example in Find work first.</p>':
+    '<h3>Current plan</h3><p>'+(selected.length?selected.map(t=>services[t].name+(pause.has(t)?' (paused)':'')).join(' · '):'No program selected')+'</p><p class="why">'+
+    (counts?counts+' paused. A person needs to identify a replacement.':'No paused referrals in this plan.')+'</p>';
+}
+function business(){
+  const role=roles[byId('position').selectedIndex], course=byId('need').value==='training'?role.course:'outreach';
+  byId('business').innerHTML='<p class="eyebrow">Employer · practice route</p><h2>'+role.name+'</h2><p class="sub">'+money(role.pay)+' · '+role.when+' · '+role.openings+' local openings in this example.</p><ol class="route">'+
+    head('Describe the role','Discuss '+role.uses.map(v=>skills[v]).join(', ')+'.','Agree which skills are taught after hiring.')+
+    (active(course)?head(services[course].name,services[course].guide,course==='outreach'?services[course].next:'Ask about seats, start dates and a group session for new staff.'):serviceStep(course,''))+'</ol><p class="subtle">These programs are fictional. No information about job seekers is shown or shared.</p>';
+}
+function switchView(id,plan=false){
+  byId('alert').textContent='';
+  for(const name of ['work','desk','hire'])byId(name).hidden=id!==name;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===id)));
+  if(id==='desk'){updateDirectory();byId('notice').textContent='';}
+  if(id==='hire')business();
+  if(id==='work')drawPlan();
+  if(plan)jumpTo('plan-title');
+  else {const h=byId(id).querySelector('h1');h.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+byId('options').innerHTML=optionSets.map(([title,options])=>'<fieldset><legend>'+title+'</legend><div class="choices">'+options.map(([id,name])=>'<label class="check"><input type="checkbox" id="'+id+'">'+name+'</label>').join('')+'</div></fieldset>').join('');
+byId('position').innerHTML=roles.map(r=>'<option>'+r.name+'</option>').join('');
+byId('services').addEventListener('click',ev=>{
+  const id=ev.target.dataset.service;if(!id)return;
+  if(pause.has(id))pause.delete(id);else pause.add(id);
+  updateDirectory();drawPlan();
+  document.querySelector('[data-service="'+id+'"]').focus({preventScroll:true});
+  byId('notice').textContent=services[id].name+(active(id)?' is open again.':' paused. Future plans will skip it.');
+});
+for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>switchView(btn.dataset.view);
+for(const btn of document.querySelectorAll('[data-go]'))btn.onclick=()=>switchView(btn.dataset.go,btn.dataset.go==='work');
+for(const btn of document.querySelectorAll('[data-case]'))btn.onclick=()=>{
+  byId('words').value=examples[btn.dataset.case];readGoal(window.matchMedia('(max-width:830px)').matches);
+  byId('alert').textContent=btn.textContent+' example loaded. Plan updated.';
+};
+byId('reset').onclick=()=>{pause.clear();byId('position').selectedIndex=0;byId('need').selectedIndex=0;byId('words').value=examples[0];readGoal(false);switchView('work');byId('alert').textContent='All examples reset.'};
+byId('human').onclick=()=>{mode='human';byId('reviewer').hidden=true;drawPlan();jumpTo('plan-title')};
+byId('search').onsubmit=ev=>{ev.preventDefault();readGoal()};
+byId('controls').oninput=()=>{mode='normal';byId('reviewer').hidden=true;drawPlan()};
+byId('jump').onclick=()=>jumpTo('plan-title');
+byId('revise').onclick=()=>{byId('controls').open=true;jumpTo('wage')};
+byId('print').onclick=()=>window.print();
+byId('position').onchange=byId('need').onchange=business;
+byId('words').value=examples[0];readGoal(false);
+</script>
+</body>
+</html>
